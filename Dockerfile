@@ -1,4 +1,4 @@
-FROM runpod/worker-comfyui:5.11.0-base
+FROM runpod/worker-comfyui:5.10.0-base
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libjemalloc2 \
@@ -8,8 +8,16 @@ RUN apt-get update \
     && uv pip install --no-cache \
          torch==2.11.0+cu130 torchvision==0.26.0+cu130 torchaudio==2.11.0+cu130 \
          --index-url https://download.pytorch.org/whl/cu130 \
-    && sed -i 's|--disable-auto-launch --disable-metadata|--disable-auto-launch --disable-metadata --disable-dynamic-vram --disable-mmap --highvram|g' /start.sh \
-    && printf 'runpod_worker_comfy:\n  base_path: /runpod-volume\n  checkpoints: models/checkpoints/\n  clip: models/clip/\n  text_encoders: models/text_encoders/\n  diffusion_models: models/diffusion_models/\n  unet: models/unet/\n  vae: models/vae/\n  upscale_models: models/upscale_models/\n  loras: models/loras/\n' > /comfyui/extra_model_paths.yaml
+    && mkdir -p /comfyui/models/diffusion_models /comfyui/models/unet /comfyui/models/text_encoders /comfyui/models/clip /comfyui/models/vae \
+    && wget -nv -O /comfyui/models/diffusion_models/anima-turbo-v1.2b.safetensors \
+         "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/diffusion_models/anima-turbo-v1.2b.safetensors" \
+    && ln -sf /comfyui/models/diffusion_models/anima-turbo-v1.2b.safetensors /comfyui/models/unet/anima-turbo-v1.2b.safetensors \
+    && wget -nv -O /comfyui/models/text_encoders/qwen_3_06b_base.safetensors \
+         "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors" \
+    && ln -sf /comfyui/models/text_encoders/qwen_3_06b_base.safetensors /comfyui/models/clip/qwen_3_06b_base.safetensors \
+    && wget -nv -O /comfyui/models/vae/qwen_image_vae.safetensors \
+         "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/vae/qwen_image_vae.safetensors" \
+    && sed -i 's|--disable-auto-launch --disable-metadata|--disable-auto-launch --disable-metadata --disable-dynamic-vram --disable-mmap --highvram|g' /start.sh
 
 ENV PYTHONUNBUFFERED=1 \
     COMFY_LOG_LEVEL=INFO \

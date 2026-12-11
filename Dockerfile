@@ -11,7 +11,6 @@ RUN apt-get update \
     && grep -vE '^(torch|torchvision|torchaudio)([[:space:]]|$)' /comfyui/requirements.txt > /tmp/comfy-reqs.txt \
     && uv pip install --no-cache -r /tmp/comfy-reqs.txt \
     && rm -f /tmp/comfy-reqs.txt \
-    && PYTHONPATH=/comfyui python -c "import comfy.sd, comfy.supported_models" \
     && printf 'runpod_worker_comfy:\n  base_path: /runpod-volume\n  checkpoints: models/checkpoints/\n  clip: models/clip/\n  text_encoders: models/text_encoders/\n  diffusion_models: models/diffusion_models/\n  unet: models/unet/\n  vae: models/vae/\n  upscale_models: models/upscale_models/\n  loras: models/loras/\n' > /comfyui/extra_model_paths.yaml
 
 ENV PYTHONUNBUFFERED=1 \

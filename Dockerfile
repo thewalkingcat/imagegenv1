@@ -6,6 +6,10 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends libjemalloc2 \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* \
+    && uv pip uninstall torch torchvision torchaudio \
+    && uv pip install --no-cache \
+         torch==2.11.0+cu130 torchvision==0.26.0+cu130 torchaudio==2.11.0+cu130 \
+         --index-url https://download.pytorch.org/whl/cu130 \
     && git -C /comfyui fetch --depth 1 origin "refs/tags/${COMFYUI_VERSION}:refs/tags/${COMFYUI_VERSION}" \
     && git -C /comfyui checkout -f "${COMFYUI_VERSION}" \
     && grep -vE '^(torch|torchvision|torchaudio)([[:space:]]|$)' /comfyui/requirements.txt > /tmp/comfy-reqs.txt \

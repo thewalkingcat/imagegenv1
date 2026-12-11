@@ -1,4 +1,4 @@
-FROM runpod/worker-comfyui:5.10.0-base
+FROM runpod/worker-comfyui:5.11.0-base
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libjemalloc2 \

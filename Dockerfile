@@ -1,6 +1,6 @@
 FROM runpod/worker-comfyui:5.10.0-base
 
-ARG COMFYUI_VERSION=v0.48.0
+ARG COMFYUI_VERSION=v0.49.0
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libjemalloc2 \
@@ -16,9 +16,9 @@ RUN apt-get update \
     && uv pip install --no-cache -r /tmp/comfy-reqs.txt \
     && rm -f /tmp/comfy-reqs.txt \
     && mkdir -p /comfyui/models/diffusion_models /comfyui/models/unet /comfyui/models/text_encoders /comfyui/models/clip /comfyui/models/vae \
-    && wget -nv -O /comfyui/models/diffusion_models/anima-turbo-v1.2b.safetensors \
-         "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/diffusion_models/anima-turbo-v1.2b.safetensors" \
-    && ln -sf /comfyui/models/diffusion_models/anima-turbo-v1.2b.safetensors /comfyui/models/unet/anima-turbo-v1.2b.safetensors \
+    && wget -nv -O /comfyui/models/diffusion_models/anima-turbo-v1.2_learned_int8mixed_rowwise.safetensors \
+         "https://civitai.com/api/download/models/3505522" \
+    && ln -sf /comfyui/models/diffusion_models/anima-turbo-v1.2_learned_int8mixed_rowwise.safetensors /comfyui/models/unet/anima-turbo-v1.2_learned_int8mixed_rowwise.safetensors \
     && wget -nv -O /comfyui/models/text_encoders/qwen_3_06b_base.safetensors \
          "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/text_encoders/qwen_3_06b_base.safetensors" \
     && ln -sf /comfyui/models/text_encoders/qwen_3_06b_base.safetensors /comfyui/models/clip/qwen_3_06b_base.safetensors \

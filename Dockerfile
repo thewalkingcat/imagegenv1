@@ -15,7 +15,7 @@ RUN apt-get update \
     && grep -vE '^(torch|torchvision|torchaudio)([[:space:]]|$)' /comfyui/requirements.txt > /tmp/comfy-reqs.txt \
     && uv pip install --no-cache -r /tmp/comfy-reqs.txt \
     && rm -f /tmp/comfy-reqs.txt \
-    && mkdir -p /comfyui/models/diffusion_models /comfyui/models/unet /comfyui/models/text_encoders /comfyui/models/clip /comfyui/models/vae \
+    && mkdir -p /comfyui/models/diffusion_models /comfyui/models/unet /comfyui/models/text_encoders /comfyui/models/clip /comfyui/models/vae /comfyui/models/upscale_models \
     && wget -nv -O /comfyui/models/diffusion_models/anima-turbo-v1.2_learned_int8mixed_rowwise.safetensors \
          "https://civitai.com/api/download/models/3505522" \
     && ln -sf /comfyui/models/diffusion_models/anima-turbo-v1.2_learned_int8mixed_rowwise.safetensors /comfyui/models/unet/anima-turbo-v1.2_learned_int8mixed_rowwise.safetensors \
@@ -24,6 +24,8 @@ RUN apt-get update \
     && ln -sf /comfyui/models/text_encoders/qwen_3_06b_base.safetensors /comfyui/models/clip/qwen_3_06b_base.safetensors \
     && wget -nv -O /comfyui/models/vae/qwen_image_vae.safetensors \
          "https://huggingface.co/circlestone-labs/Anima/resolve/main/split_files/vae/qwen_image_vae.safetensors" \
+    && wget -nv -O /comfyui/models/upscale_models/2x-AnimeSharpV4_Fast_RCAN_PU.safetensors \
+         "https://huggingface.co/Kim2091/2x-AnimeSharpV4/resolve/main/2x-AnimeSharpV4_Fast_RCAN_PU.safetensors" \
     && sed -i 's|--disable-auto-launch --disable-metadata|--disable-auto-launch --disable-metadata --disable-dynamic-vram --disable-mmap --highvram|g' /start.sh
 
 ENV PYTHONUNBUFFERED=1 \
